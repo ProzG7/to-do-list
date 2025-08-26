@@ -1,0 +1,11 @@
+*{
+    margin: 0;
+}
+#input-tarefa{
+    height: 11vh;
+    width: 70%;
+    margin-left: 7.6%;
+    margin-top: 7vh;
+    font-size: 2rem;
+
+}
