@@ -11,6 +11,24 @@
 </head>
 
 <body>
+    <input oninput="PesquisarTarefa()" style="margin-top: 30px; margin-left: 7.6%;" id="input-pesquisa" type="text" placeholder="Pesquisar tarefa...         🔎">
+    
+    <form id="form-tarefa">
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 2vh;">
+            <input id="input-tarefa" type="text" placeholder="Digite sua tarefa...">
+            
+            <button type="submit" id="button-add" style="background-color: green; color: white; border: solid 1px; width: 70px; height: 80px; display: flex; align-items: center; justify-content: center; margin-top: 36px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                </svg>
+            </button>
+            
+            <button onclick="LimparTudo()" id="button-clear" style="background-color: rgb(226, 0, 0); color: white; border: solid 1px; width: 120px; height: 80px; margin-top: 36px;">
+                Limpar tudo
+            </button>
+        </div>
+    </form>
+    <!--ORIGINAL
     <form id="form-tarefa">
         <div>
             <input id="input-tarefa" type="text" placeholder="Digite sua tarefa...">
@@ -18,8 +36,9 @@
             <svg style="margin-bottom: 14px;" xmlns="http://www.w3.org/2000/svg" width="50" height="80" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
             <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
             </svg></button>
+            <button type="submit" id="button-clear" style="background-color: rgb(226, 0, 0); color: white; border: solid 1px; width: 120px; height: 80px; margin-bottom: 30px; margin-top:-500px;" >Limpar tudo</button>
         </div>
-    </form>
+    </form>-->
 
     <div class="container" id="lista-tarefas"></div>
 
@@ -60,12 +79,11 @@ function mostrarTarefas() {
         card.className = "container";
 
         card.innerHTML = `
-            <div class="row">
+            <a href="" onclick="removerTarefa(${index})" style="text-decoration: none; color: black;"><div class="row">
                 <div class="col md-12 sm-12">
                     <div class="card" style="width: 70%;">
                         <div class="card-body">
                             <h5 class="card-title">${tarefa}</h5>
-                            <p class="card-text">${tarefa}</p>
                             <a href="#" style="background-color: red; border: none; position: absolute; top: 10px; right: 10px;" class="btn btn-primary btn-sm" onclick="removerTarefa(${index})">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
                                     <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
@@ -75,7 +93,7 @@ function mostrarTarefas() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div></a>
         `;
 
         listaTarefasDiv.appendChild(card);
@@ -89,6 +107,47 @@ function mostrarTarefas() {
             mostrarTarefas();
         }
 
+        function LimparTudo(){
+            localStorage.removeItem("tarefas");
+            mostrarTarefas();
+
+        }
+
+        function PesquisarTarefa(){
+            const pesquisa = document.getElementById('input-pesquisa').value.toLowerCase();
+            const tarefas = JSON.parse(localStorage.getItem("tarefas")) || [];
+            listaTarefasDiv.innerHTML = "";
+
+            const tarefasFiltradas = tarefas.filter(tarefa =>
+                tarefa.toLowerCase().includes(pesquisa)
+            );
+
+            tarefasFiltradas.forEach((tarefa, index) => {
+            const card = document.createElement("div");
+            card.style.marginTop = "7vh";
+            card.className = "container";
+
+            card.innerHTML = `
+                <a href="" onclick="removerTarefa(${index})" style="text-decoration: none; color: black;"><div class="row">
+                    <div class="col md-12 sm-12">
+                        <div class="card" style="width: 70%;">
+                            <div class="card-body">
+                                <h5 class="card-title">${tarefa}</h5>
+                                <a href="#" style="background-color: red; border: none; position: absolute; top: 10px; right: 10px;" class="btn btn-primary btn-sm" onclick="removerTarefa(${index})">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div></a>
+            `;
+
+            listaTarefasDiv.appendChild(card);
+            })
+        }
         // Exibe a lista ao carregar a página
         mostrarTarefas();
 
